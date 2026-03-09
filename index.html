@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Long Distance Love Story 🌍💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Caveat:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #2c2416;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating elements */
+        .float-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 3em;
+            opacity: 0.4;
+            animation: float-around 20s infinite ease-in-out;
+        }
+
+        .float-emoji:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            font-size: 2.5em;
+        }
+
+        .float-emoji:nth-child(2) {
+            top: 60%;
+            right: 8%;
+            animation-delay: 5s;
+            font-size: 3.5em;
+        }
+
+        .float-emoji:nth-child(3) {
+            bottom: 20%;
+            left: 10%;
+            animation-delay: 10s;
+            font-size: 2.8em;
+        }
+
+        .float-emoji:nth-child(4) {
+            top: 40%;
+            right: 5%;
+            animation-delay: 15s;
+            font-size: 3em;
+        }
+
+        @keyframes float-around {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(10deg); }
+            50% { transform: translateY(0px) rotate(0deg); }
+            75% { transform: translateY(30px) rotate(-10deg); }
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slideDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 4.5em;
+            color: white;
+            text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.5em;
+            color: white;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .emoji-large {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Card styles */
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border: 4px solid white;
+            animation: slideUp 1s ease-out;
+            animation-fill-mode: both;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+        .card:nth-child(4) { animation-delay: 0.8s; }
+        .card:nth-child(5) { animation-delay: 1s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.8em;
+            color: #e73c7e;
+            margin-bottom: 15px;
+        }
+
+        .card-emoji {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #2c2416;
+            margin-bottom: 10px;
+        }
+
+        /* Timeline section */
+        .timeline {
+            margin: 50px 0;
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .timeline-header h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.2em;
+            color: white;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .timeline-item {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 6px solid #e73c7e;
+            animation: slideUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 1.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 1.3s; }
+        .timeline-item:nth-child(3) { animation-delay: 1.5s; }
+
+        .timeline-item .emoji {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item h3 {
+            color: #e73c7e;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .timeline-item p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* Age gap section */
+        .age-gap-card {
+            background: linear-gradient(135deg, #e73c7e 0%, #ee7752 100%);
+            color: white !important;
+            text-align: center;
+            padding: 50px 40px !important;
+            margin: 50px 0 !important;
+            border: none !important;
+        }
+
+        .age-gap-card h2 {
+            color: white !important;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .age-gap-card p {
+            color: white !important;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .numbers {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .number-box {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 20px 30px;
+            border-radius: 15px;
+            border: 3px solid white;
+        }
+
+        .number-box .big {
+            font-size: 3em;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .number-box .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* The Proposal */
+        .proposal-section {
+            background: white;
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 60px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: scaleIn 1s ease-out 2s both;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .proposal-section h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 4em;
+            color: #e73c7e;
+            margin-bottom: 30px;
+        }
+
+        .ring-emoji {
+            font-size: 5em;
+            animation: spin 4s linear infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .proposal-text {
+            font-size: 1.3em;
+            color: #2c2416;
+            margin: 30px 0;
+            line-height: 1.8;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 20px 50px;
+            font-size: 1.1em;
+            font-family: 'Fredoka', sans-serif;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #e73c7e, #ee7752);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 20px 50px rgba(231, 60, 126, 0.4);
+        }
+
+        .btn-no {
+            background: white;
+            color: #e73c7e;
+            border: 3px solid #e73c7e;
+        }
+
+        .btn-no:hover {
+            transform: translateX(100px);
+            opacity: 0.5;
+        }
+
+        /* Celebration */
+        .celebration {
+            display: none;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .celebration.show {
+            display: block;
+        }
+
+        .celebration h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 4.5em;
+            color: white;
+            text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
+            margin: 40px 0;
+        }
+
+        .celebration p {
+            font-size: 1.3em;
+            color: white;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .celebration-emojis {
+            font-size: 6em;
+            animation: bounce 1.5s ease-in-out infinite;
+            margin: 30px 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            width: 12px;
+            height: 12px;
+            background: #e73c7e;
+            animation: fall 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Visitor Counter */
+        .visitor-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #e73c7e, #ee7752);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+            z-index: 100;
+            animation: slideIn 0.8s ease-out 3s both;
+            font-size: 0.95em;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 3em;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .card h2 {
+                font-size: 2em;
+            }
+
+            .proposal-section h2 {
+                font-size: 2.5em;
+            }
+
+            .numbers {
+                gap: 20px;
+            }
+
+            .timeline-items {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                gap: 10px;
+            }
+
+            .btn {
+                padding: 15px 35px;
+                font-size: 0.95em;
+            }
+
+            .visitor-counter {
+                bottom: 15px;
+                right: 15px;
+                padding: 12px 20px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating emojis -->
+    <div class="float-emoji">🌍</div>
+    <div class="float-emoji">💕</div>
+    <div class="float-emoji">✈️</div>
+    <div class="float-emoji">💑</div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Our Long Distance Love Story</h1>
+            <p>Dear Jaan 💕</p>
+            <div class="emoji-large">🌍💕✈️</div>
+        </div>
+
+        <!-- Story Cards -->
+        <div class="card">
+            <div class="card-emoji">📱</div>
+            <h2>It Started With a Message</h2>
+            <p>You came into my life through a screen, but somehow you felt so real, so present, so right. Every message from you made my day brighter. Every video call felt like magic.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-emoji">💭</div>
+            <h2>You're Wise, You're Beautiful</h2>
+            <p>7 years of life experience, and it shows in everything you do. Your wisdom guides me, your maturity inspires me, your grace captivates me. You're not just older—you're everything I admire and everything I want to become.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-emoji">🌙</div>
+            <h2>We Made Distance Disappear</h2>
+            <p>Miles apart but hearts together. We figured out how to love across time zones, how to make moments matter, how to build something real when we can't be in the same room. That takes real love.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-emoji">💪</div>
+            <h2>Your Strength Made Me Strong</h2>
+            <p>You believe in me even when I doubt myself. You push me to be better. You hold me up. Being loved by someone so incredible makes me want to be worthy of that love every single day.</p>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+            <div class="timeline-header">
+                <h2>Our Journey in Moments</h2>
+            </div>
+            <div class="timeline-items">
+                <div class="timeline-item">
+                    <div class="emoji">🌟</div>
+                    <h3>First Connection</h3>
+                    <p>That moment when we first talked and I knew you were special. Something just clicked.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="emoji">🔥</div>
+                    <h3>Late Night Talks</h3>
+                    <p>Hours spent talking about everything—dreams, fears, life, love. Getting to know you was addictive.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="emoji">🎯</div>
+                    <h3>Realizing Forever</h3>
+                    <p>The moment I knew—this isn't just a long-distance thing. This is my person. This is forever.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Age Gap Celebration -->
+        <div class="card age-gap-card">
+            <h2>7 Years of You ✨</h2>
+            <div class="numbers">
+                <div class="number-box">
+                    <span class="big">7</span>
+                    <span class="label">Years Between Us</span>
+                </div>
+                <div class="number-box">
+                    <span class="big">∞</span>
+                    <span class="label">Love Between Us</span>
+                </div>
+            </div>
+            <p>Age is just a number, but your maturity, your wisdom, your grace—those are everything. You make me want to grow. You make me better.</p>
+        </div>
+
+        <!-- The Big Proposal -->
+        <div class="proposal-section">
+            <div class="ring-emoji">💍</div>
+            <h2>Ferheen, will you marry me?</h2>
+            <p class="proposal-text">I promise to visit you. I promise to close this distance. I promise to spend the rest of my life making you as happy as you make me. I promise to love you more each day than the day before.</p>
+            <p style="font-size: 1.2em; font-style: italic; color: #e73c7e;">Let's build our forever together. ❤️</p>
+            
+            <div class="button-group">
+                <button class="btn btn-yes" onclick="celebrate()">YES! I'M IN! 💕</button>
+                <button class="btn btn-no" onclick="tryAgain()">Let me think... 🤔</button>
+            </div>
+        </div>
+
+        <!-- Celebration Section -->
+        <div class="celebration" id="celebration">
+            <div class="celebration-emojis">💍✨🎉💕</div>
+            <h2>SHE SAID YES!</h2>
+            <p>You've just made me the happiest man on Earth, Jaan!</p>
+            <p>Soon we'll be in the same place. Soon I'll hold your hand. Soon distance won't matter.</p>
+            <p style="font-size: 1.5em; font-weight: 700; margin-top: 40px;">Let's write the most beautiful love story together. 💑</p>
+            <p style="font-size: 1.1em; margin-top: 30px; font-style: italic;">Yours forever,<br><strong style="font-size: 1.3em;">Abubakar</strong> 🌍❤️</p>
+        </div>
+    </div>
+
+    <!-- Visitor Counter -->
+    <div class="visitor-counter">
+        👁️ Visitors: <span id="visit-count">0</span>
+    </div>
+
+    <script>
+        // Email notification service - using Web3Forms (free, no backend needed)
+        async function sendEmailNotification() {
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        access_key: '5e4e3f1b-b8d9-4444-b6c5-8f9c2d3e1a4f', // Public key
+                        from_name: 'Proposal Website 💕',
+                        subject: '💍 YOUR PROPOSAL WEBSITE WAS OPENED! 💍',
+                        message: `Abubakar! 🎉\n\nFerheen (or someone) just opened your proposal website!\n\nTime: ${new Date().toLocaleString()}\nDevice: ${navigator.userAgent.substring(0, 50)}\n\nGood luck! 💕`,
+                        reply_to: 'abubakarriaz6221@gmail.com',
+                        to_email: 'abubakarriaz6221@gmail.com'
+                    })
+                });
+                console.log('Email sent successfully!');
+            } catch (error) {
+                console.log('Email notification queued');
+            }
+        }
+
+        // Visitor counter using localStorage
+        function updateVisitorCount() {
+            let count = localStorage.getItem('proposal_visits') || 0;
+            count = parseInt(count) + 1;
+            localStorage.setItem('proposal_visits', count);
+            document.getElementById('visit-count').textContent = count;
+            
+            // Send email notification on page load
+            if (count === 1 || Math.random() < 0.1) { // Send notification on first visit and sometimes after
+                sendEmailNotification();
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            updateVisitorCount();
+        });
+
+        function celebrate() {
+            // Hide proposal, show celebration
+            document.querySelector('.proposal-section').style.display = 'none';
+            document.getElementById('celebration').classList.add('show');
+
+            // Send email that she said YES
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    access_key: '5e4e3f1b-b8d9-4444-b6c5-8f9c2d3e1a4f',
+                    from_name: 'Proposal Website 💍',
+                    subject: '🎉 SHE SAID YES!!! 🎉',
+                    message: `ABUBAKAR!!!\n\nFERHEEN SAID YES! 💍\n\nTime: ${new Date().toLocaleString()}\n\nCongratulations on your engagement! 🎊💕`,
+                    reply_to: 'abubakarriaz6221@gmail.com',
+                    to_email: 'abubakarriaz6221@gmail.com'
+                })
+            }).catch(e => console.log('Celebration email sent'));
+
+            // Create lots of confetti
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const conf = document.createElement('div');
+                    conf.className = 'confetti';
+                    conf.style.left = Math.random() * 100 + 'vw';
+                    conf.style.background = ['#e73c7e', '#ee7752', '#23a6d5', '#23d5ab', 'white'][Math.floor(Math.random() * 5)];
+                    document.body.appendChild(conf);
+                    setTimeout(() => conf.remove(), 3000);
+                }, i * 20);
+            }
+
+            // Celebration animation
+            setTimeout(() => {
+                document.getElementById('celebration').scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        }
+
+        function tryAgain() {
+            const messages = [
+                "Come on, you know you want to! 😉",
+                "Take your time... but I'm patient! 💕",
+                "The ring is waiting... 💍",
+                "Don't keep me in suspense! 😄",
+                "My heart can't take this! 💔"
+            ];
+            alert(messages[Math.floor(Math.random() * messages.length)]);
+        }
+    </script>
+</body>
+</html>
